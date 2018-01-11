@@ -13,11 +13,11 @@ The most common methods of pathfinding cannot deal with a pixel-based map with v
 
 The most cost intensive parts of the game would be the map generation and the pathfinding for multiple units across long distances. Both of these would have to be reasonably fast while creating the pixel map I wished for.
 
-![](seamless.png)
+![](https://github.com/RichardTang75/hpa/blob/update/seamless.png)
  
 For the map generation, I used an unordered set to hold a collection of points, which I then later used for both pathfinding and display purposes. First, I randomly generated a set of points, then added more points to the unordered set near the original points to form shapes of terrain. Then, I used a separate thread for each call for the terrain generation, as each call would form the shapes for a particular terrain. Finally I wrote these unordered sets onto a 2d vector and also formed a sort of clipping mask using the unordered sets. These unordered sets would also contain points (grown out from the initial points) that would not be in the limits of the 2d vector which I then used to help create the seamless nature of the maps. 
 
-![](hpa.PNG)
+![](https://github.com/RichardTang75/hpa/blob/update/hpa.PNG)
 
 For the hierarchical pathfinding I first cut the map in the form of a 2d vector into smaller sections based on a cut size. Then, I compared the sides of these sections to the corresponding sides of neighboring sections, noting the places where crossings were cheapest. I placed entrances at these crossings and called A* for paths from entrance to entrance, creating paths both for intra-section entrances and inter-section entrances. Using the paths as edges and the entrances as nodes, I created a graph which allowed for better behavior of pathfinding over long distances while still maintaining a reasonable level of accuracy. 
 
