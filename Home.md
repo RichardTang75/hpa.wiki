@@ -21,12 +21,12 @@ For the map generation, I used an unordered set to hold a collection of points, 
 
 For the hierarchical pathfinding I first cut the map in the form of a 2d vector into smaller sections based on a cut size. Then, I compared the sides of these sections to the corresponding sides of neighboring sections, noting the places where crossings were cheapest. I placed entrances at these crossings and called A* for paths from entrance to entrance, creating paths both for intra-section entrances and inter-section entrances. Using the paths as edges and the entrances as nodes, I created a graph which allowed for better behavior of pathfinding over long distances while still maintaining a reasonable level of accuracy. 
 
+There is now a version that can be run in the browser after I ported it using emscripten.
+
 **Next Steps**
 
 I aim to 
 * add some sort of loading screen
-* fix crashes related to using the executables posted to release
 * fix the problems that still exist in the seamless map generation
-* use emscripten to port it to the web
 * rework the hierarchical pathfinding part to use less memory
 * write the rest of the code for handling units 
